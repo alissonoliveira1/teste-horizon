@@ -10,7 +10,26 @@ export default function PageCep() {
   const [assunto, setAssunto] = useState();
   const [showToast, setShowToast] = useState(false);
   const [loading, setloading] = useState(true);
+const [showWelcome, setWelcome] = useState(true);
+
+  const Bemvindo = () => {
+    return (
+      <div className=" flex flex-col justify-center items-center gap-3  text-center  p-6  w-full h-60  font-semibold">
+        <span className="font-bold text-2xl text-gray-600">
+          Bem vindo ao Busca CEP
+        </span>
+        <span className="text-gray-500">
+          Utilize o campo acima para buscar endereços por CEP
+        </span>
+        <span className="text-gray-500">
+          aqui voce também pode encontrar informações como DDD, IBGE, SIAFI e muito mais
+        </span>
+      </div>
+    );
+  };
+
   const handleBuscar = () => {
+     setWelcome(false);
     setloading(false);
     const fetchData = async () => {
       const res = await fetch(`https://viacep.com.br/ws/${input}/json/`)
@@ -45,12 +64,19 @@ export default function PageCep() {
           <ButtonUi onClick={handleBuscar} titulo="Buscar" />
         </div>
       </div>
-      {!loading ? (
+      {!showWelcome ? (!loading ? (
         <div className="w-full flex justify-center items-center">
           <div className="mr-3 size-5 animate-spin  rounded-full w-14 h-14 border-2 border-l-indigo-700"></div>
         </div>
       ) : (
-        <div className="justify-center flex items-center  w-full">
+      !data || data.length === 0 ? (
+        <div className=" flex justify-center items-center h-40">
+          <span className=" text-gray-900 text-base  font-semibold">
+            Nenhum endereço encontrado
+            </span>
+        </div>
+      ):(
+          <div className="justify-center flex items-center  w-full">
           <div className=" w-4/5 border border-gray-200 p-2 rounded-2xl gap-1  grid grid-cols-3">
             <div>
               <div>
@@ -196,7 +222,8 @@ export default function PageCep() {
             </div>
           </div>
         </div>
-      )}
+      ))) : Bemvindo()}
+      
       <Toast
         mostrar={showToast}
         fechar={() => setShowToast(false)}

@@ -21,7 +21,7 @@ function PageLocal() {
   const [showWelcome, setWelcome] = useState(true);
   const [loading, setLoading] = useState(true);
   const [pesquisa, setpesquisa] = useState();
-  const bemvindo = () => {
+  const Bemvindo = () => {
     return (
       <div className=" flex flex-col justify-center items-center gap-3  text-center  p-6  w-full h-60  font-semibold">
         <span className="font-bold text-2xl text-gray-600">
@@ -37,9 +37,7 @@ function PageLocal() {
       </div>
     );
   };
-  useEffect(() => {
-    setWelcome(true);
-  }, []);
+
 
   const toggleModal = (item) => {
     setSelectedItem(item);
@@ -75,7 +73,7 @@ function PageLocal() {
     };
     fetchData();
   };
-
+console.log(data);
   return (
     <div style={{ backgroundColor: "#ffff" }}>
       <form
@@ -146,7 +144,7 @@ function PageLocal() {
                 <div className="w-full h-full flex justify-center items-center">
                   <div className="mr-3 size-5 animate-spin  rounded-full w-14 h-14 border-2 border-l-indigo-700"></div>
                 </div>
-              ) : !data ? (
+              ) : !data || data.length === 0 ? (
                 <div className=" flex justify-center items-center h-40">
                   <span className=" text-gray-900 text-base  font-semibold">
                     Nenhum endereço encontrado
@@ -184,7 +182,7 @@ function PageLocal() {
           </div>
         </div>
       ) : (
-        bemvindo()
+        Bemvindo()
       )}
 
       <MyModal
